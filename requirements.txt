@@ -1,0 +1,8 @@
+streamlit>=1.36
+langgraph>=0.2.40
+langchain-core>=0.3.0
+langchain-groq>=0.2.0
+duckduckgo-search>=6.2.0
+requests>=2.32
+python-dotenv>=1.0
+pydantic>=2.7
