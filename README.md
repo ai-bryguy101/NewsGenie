@@ -1,5 +1,11 @@
 # NewsGenie
 
+[![tests](https://github.com/ai-bryguy101/NewsGenie/actions/workflows/tests.yml/badge.svg)](https://github.com/ai-bryguy101/NewsGenie/actions/workflows/tests.yml)
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
+![LangGraph](https://img.shields.io/badge/LangGraph-state%20machine-1C3C3C)
+![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 An AI-powered information and news assistant. Routes user messages between
 **live news retrieval** (NewsData.io) and **general Q&A grounded with web search**
 (DuckDuckGo), all orchestrated by a LangGraph state machine and served through a
@@ -61,6 +67,7 @@ Keys can also be pasted directly into the Streamlit sidebar at runtime.
 | `tools.py`        | NewsData.io + DuckDuckGo wrappers with uniform envelopes  |
 | `prompts.py`      | Router and answer system prompts                          |
 | `docs/REPORT.md`  | Submission report (design, sample outputs, workflow)      |
+| `tests/`          | Offline tests for tool envelopes, fallbacks and the router helpers |
 
 ## Error handling
 
@@ -72,3 +79,14 @@ Every external call returns `{ok, data, error}`. The graph branches on `ok`:
   hard-fails on classification.
 
 See `docs/REPORT.md` for the full design write-up and sample outputs.
+
+## Tests
+
+```bash
+pip install -r requirements.txt pytest
+python -m pytest -q      # no network or API keys needed
+```
+
+## License
+
+MIT. See `LICENSE`.
